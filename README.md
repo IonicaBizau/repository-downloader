@@ -29,7 +29,7 @@
 
 
 
-> Download all the repositories from BitBucket and GitHub, including your account, teams and where you created pull requests.
+> Interactive CLI to download all your repositories from GitHub, Bitbucket, GitLab and Gitea/Forgejo (personal, organizations, forks, private/public) with progress bars.
 
 
 
@@ -54,36 +54,40 @@
 ## Installation
 
 ```sh
-$ git clone https://github.com/IonicaBizau/repository-downloader.git repo-downloader
-$ cd repo-downloader
-$ npm i
-$ npm i -g git-stats-importer
+# run it once without installing
+$ npx repository-downloader
+
+# or install it globally
+$ npm i -g repository-downloader
+$ repository-downloader
 ```
 
 ## Usage
 
+Run `repository-downloader` (or `npm start` inside a clone of this repository) and answer the questions:
 
- 1. Copy `config.tmpl.json` into `config.json` and edit it with your GitHub and BitBucket usernames and passwords. If you're using [two factor authentication](https://help.github.com/articles/about-two-factor-authentication/) on github, please [create an access token](https://developer.github.com/v3/oauth_authorizations/#create-a-new-authorization) and fill it on password field.
- 2. Run `./start` and wait! :smile:
+ 1. **Where from?** GitHub, Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.
+ 2. **Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`) in the current directory, so next time you only confirm it.
+ 3. **What kind of repositories?** All, public only, private only, sources only (no forks) or forks only — and whether to include archived ones.
+ 4. **From which accounts?** Everything, only your personal account, only organizations, or pick specific accounts / organizations from a list.
+ 5. **GitHub only:** optionally add the repositories where you opened pull requests.
+ 6. **Download options:** destination folder, HTTPS (token) or SSH, skip or update already downloaded repositories, and parallelism.
 
+Repositories are cloned into `downloads/<provider>/<owner>/<repo>` with an overall progress bar and a live bar per repository. Failed clones are retried once and listed at the end.
 
-:bulb: You can pass arguments which are understood by `git-stats-importer` (e.g. `./start -e 'alice@example.com,bob@example.com'`).
+```sh
+$ repository-downloader --help
 
+  -d, --dir <path>          Where to download repositories (default: ./downloads)
+  -c, --concurrency <n>     Number of parallel downloads (asked if omitted)
+      --config-dir <path>   Where to read/write *-config.json credential files
+  -h, --help                Show this help
+  -v, --version             Show the version
+```
 
+:lock: The `*-config.json` files contain access tokens: they are written with `600` permissions and ignored by git. Tokens are passed to `git` through environment variables, so they are never written into the cloned repositories' `.git/config`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+:bulb: If [`git-stats-importer`](https://github.com/IonicaBizau/git-stats-importer) is installed, you will be offered to import the downloaded commits into git-stats at the end.
 
 
 ## :question: Get Help
