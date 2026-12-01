@@ -66,10 +66,10 @@ $ repository-downloader
 
 Run `repository-downloader` (or `npm start` inside a clone of this repository) and answer the questions:
 
- 1. **Where from?** GitHub, Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.
- 2. **Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`) in the current directory, so next time you only confirm it.
- 3. **What kind of repositories?** All, public only, private only, sources only (no forks) or forks only — and whether to include archived ones.
- 4. **From which accounts?** Everything, only your personal account, only organizations, or pick specific accounts / organizations from a list.
+ 1. **Which service?** GitHub, Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.
+ 2. **Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`). If one already exists (as `github-config.json` or hidden `.github-config.json`, in the current directory, the tool's folder or your home directory), the token is read from it and you are not asked again.
+ 3. **Where from?** Your organizations are listed first (nothing else is fetched yet) and you tick what to download from: your profile, any of your organizations, and/or repositories shared with you.
+ 4. **What kind of repositories?** Only the selected accounts are fetched, then you choose: all, public only, private only, sources only (no forks) or forks only (with counts) — and whether to include archived ones.
  5. **GitHub only:** optionally add the repositories where you opened pull requests.
  6. **Download options:** destination folder, HTTPS (token) or SSH, skip or update already downloaded repositories, and parallelism.
 

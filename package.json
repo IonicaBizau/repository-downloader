@@ -69,10 +69,10 @@
       },
       {
         "ol": [
-          "**Where from?** GitHub, Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.",
-          "**Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`) in the current directory, so next time you only confirm it.",
-          "**What kind of repositories?** All, public only, private only, sources only (no forks) or forks only — and whether to include archived ones.",
-          "**From which accounts?** Everything, only your personal account, only organizations, or pick specific accounts / organizations from a list.",
+          "**Which service?** GitHub, Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.",
+          "**Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`). If one already exists (as `github-config.json` or hidden `.github-config.json`, in the current directory, the tool's folder or your home directory), the token is read from it and you are not asked again.",
+          "**Where from?** Your organizations are listed first (nothing else is fetched yet) and you tick what to download from: your profile, any of your organizations, and/or repositories shared with you.",
+          "**What kind of repositories?** Only the selected accounts are fetched, then you choose: all, public only, private only, sources only (no forks) or forks only (with counts) — and whether to include archived ones.",
           "**GitHub only:** optionally add the repositories where you opened pull requests.",
           "**Download options:** destination folder, HTTPS (token) or SSH, skip or update already downloaded repositories, and parallelism."
         ]
