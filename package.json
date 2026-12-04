@@ -1,7 +1,7 @@
 {
   "name": "repository-downloader",
   "version": "3.0.0",
-  "description": "Interactive CLI to download all your repositories from GitHub, Bitbucket, GitLab and Gitea/Forgejo (personal, organizations, forks, private/public) with progress bars.",
+  "description": "Interactive CLI to download all your repositories from GitHub (including GitHub Enterprise), Bitbucket, GitLab and Gitea/Forgejo (personal, organizations, forks, private/public) with progress bars.",
   "dependencies": {
     "@inquirer/prompts": "^7.10.1",
     "chalk": "^5.6.2",
@@ -69,10 +69,11 @@
       },
       {
         "ol": [
-          "**Which service?** GitHub, Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.",
-          "**Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`). If one already exists (as `github-config.json` or hidden `.github-config.json`, in the current directory, the tool's folder or your home directory), the token is read from it and you are not asked again.",
+          "**Which service?** GitHub, GitHub Enterprise (Server or `*.ghe.com`), Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.",
+          "**Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `github-enterprise-config.json`, `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`). If one already exists (as `github-config.json` or hidden `.github-config.json`, in the current directory, the tool's folder or your home directory), the token is read from it and you are not asked again.",
           "**Where from?** Your organizations are listed first (nothing else is fetched yet) and you tick what to download from: your profile, any of your organizations, and/or repositories shared with you.",
-          "**What kind of repositories?** Only the selected accounts are fetched, then you choose: all, public only, private only, sources only (no forks) or forks only (with counts) — and whether to include archived ones.",
+          "**Public or private?** Only the selected accounts are fetched, then you choose: public and private, public only or private only (with counts).",
+          "**What kind of repositories?** Sources and forks, sources only (no forks) or forks only — and whether to include archived ones.",
           "**GitHub only:** optionally add the repositories where you opened pull requests.",
           "**Download options:** destination folder, HTTPS (token) or SSH, skip or update already downloaded repositories, and parallelism."
         ]

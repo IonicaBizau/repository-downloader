@@ -6,7 +6,7 @@
 
 <a href="https://www.buymeacoffee.com/H96WwChMy" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png" alt="Buy Me A Coffee"></a>
 
-> Interactive CLI to download all your repositories from GitHub, Bitbucket, GitLab and Gitea/Forgejo (personal, organizations, forks, private/public) with progress bars.
+> Interactive CLI to download all your repositories from GitHub (including GitHub Enterprise), Bitbucket, GitLab and Gitea/Forgejo (personal, organizations, forks, private/public) with progress bars.
 
 ## :cloud: Installation
 
@@ -27,7 +27,7 @@ $ repository-downloader --help
 
 Usage: repository-downloader [options]
 
-Interactively download all your repositories from GitHub, Bitbucket, GitLab and Gitea/Forgejo.
+Interactively download all your repositories from GitHub (including GitHub Enterprise), Bitbucket, GitLab and Gitea/Forgejo.
 
 Options:
   -d, --dir <path>          Where to download repositories (default: ./downloads)
@@ -36,7 +36,7 @@ Options:
   -h, --help                Show this help
   -v, --version             Show the version
 
-Credentials are stored in github-config.json, bitbucket-config.json, gitlab-config.json and gitea-config.json.
+Credentials are stored in github-config.json, github-enterprise-config.json, bitbucket-config.json, gitlab-config.json and gitea-config.json.
 ```
 
 ## Installation
@@ -56,12 +56,13 @@ $ repository-downloader
 Run `repository-downloader` (or `npm start` inside a clone of this repository) and answer the questions:
 
 
- 1. **Which service?** GitHub, Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.
- 2. **Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`). If one already exists (as `github-config.json` or hidden `.github-config.json`, in the current directory, the tool's folder or your home directory), the token is read from it and you are not asked again.
+ 1. **Which service?** GitHub, GitHub Enterprise (Server or `*.ghe.com`), Bitbucket, GitLab (gitlab.com or self-hosted) and/or Gitea / Forgejo / Codeberg.
+ 2. **Credentials.** Paste an access token. It is verified and saved in `github-config.json` (or `github-enterprise-config.json`, `bitbucket-config.json`, `gitlab-config.json`, `gitea-config.json`). If one already exists (as `github-config.json` or hidden `.github-config.json`, in the current directory, the tool's folder or your home directory), the token is read from it and you are not asked again.
  3. **Where from?** Your organizations are listed first (nothing else is fetched yet) and you tick what to download from: your profile, any of your organizations, and/or repositories shared with you.
- 4. **What kind of repositories?** Only the selected accounts are fetched, then you choose: all, public only, private only, sources only (no forks) or forks only (with counts) — and whether to include archived ones.
- 5. **GitHub only:** optionally add the repositories where you opened pull requests.
- 6. **Download options:** destination folder, HTTPS (token) or SSH, skip or update already downloaded repositories, and parallelism.
+ 4. **Public or private?** Only the selected accounts are fetched, then you choose: public and private, public only or private only (with counts).
+ 5. **What kind of repositories?** Sources and forks, sources only (no forks) or forks only — and whether to include archived ones.
+ 6. **GitHub only:** optionally add the repositories where you opened pull requests.
+ 7. **Download options:** destination folder, HTTPS (token) or SSH, skip or update already downloaded repositories, and parallelism.
 
 
 Repositories are cloned into `downloads/<provider>/<owner>/<repo>` with an overall progress bar and a live bar per repository. Failed clones are retried once and listed at the end.
