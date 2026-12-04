@@ -1,6 +1,6 @@
 {
   "name": "repository-downloader",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Interactive CLI to download all your repositories from GitHub (including GitHub Enterprise), Bitbucket, GitLab and Gitea/Forgejo (personal, organizations, forks, private/public) with progress bars.",
   "dependencies": {
     "@inquirer/prompts": "^7.10.1",
